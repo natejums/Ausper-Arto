@@ -561,11 +561,17 @@ table.data th.num {
   margin-bottom: 8px;
 }
 
+.drawer-top {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: flex-end;
+  margin: -12px -12px 0 0;
+  z-index: 1;
+}
+
 .drawer-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  background: none;
+  background: var(--surface);
   border: 1px solid var(--hairline-strong);
   color: var(--ink-2);
   border-radius: 8px;
@@ -573,6 +579,12 @@ table.data th.num {
   height: 32px;
   font-size: 16px;
   cursor: pointer;
+  flex: none;
+}
+
+.drawer-close:hover {
+  color: var(--ink);
+  border-color: var(--gold);
 }
 
 .statement {
@@ -669,8 +681,24 @@ table.data th.num {
 }
 
 @media print {
+  /* Re-point the design tokens at print-safe values so every view — not just
+     Reports — prints dark-on-white. Components inherit the fix through the vars. */
   :root {
     color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f6f5f1;
+    --ink: #111111;
+    --ink-2: #333333;
+    --ink-3: #555555;
+    --hairline: #dddddd;
+    --hairline-strong: #bbbbbb;
+    --grid: #dddddd;
+    --axis: #bbbbbb;
+    --gold: #6b5312;
+    --gold-bright: #6b5312;
+    --gold-soft: #f2ecd9;
+    --na: #77766c;
   }
 
   body {
@@ -680,6 +708,8 @@ table.data th.num {
 
   .sidebar,
   .topbar-controls,
+  .drawer,
+  .drawer-scrim,
   .no-print {
     display: none !important;
   }
@@ -693,58 +723,9 @@ table.data th.num {
     max-width: none;
   }
 
-  .topbar {
-    border-color: #dddddd;
-  }
-
-  .page-title,
-  .report h1 {
-    color: #111111;
-  }
-
   .report {
-    background: #ffffff;
     border: none;
     padding: 0;
-    color: #111111;
-  }
-
-  .report h2 {
-    color: #6b5312;
-  }
-
-  .report p,
-  .kv dd,
-  .statement {
-    color: #222222;
-  }
-
-  .kv dt {
-    color: #555555;
-  }
-
-  .statement {
-    background: #f7f6f2;
-    border-color: #dddddd;
-  }
-
-  table.data th {
-    color: #555555;
-    border-color: #bbbbbb;
-  }
-
-  table.data td {
-    border-color: #dddddd;
-    color: #222222;
-  }
-
-  .badge {
-    border-color: #cccccc;
-    color: #333333;
-  }
-
-  .report-meta {
-    color: #555555;
   }
 }
 

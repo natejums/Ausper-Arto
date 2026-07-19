@@ -55,7 +55,6 @@ interface ControlSeed {
   status: ControlStatus
   owner?: string
   statement?: string
-  evidenceIds?: string[]
   lastReviewed?: string
 }
 
@@ -87,67 +86,58 @@ const MMSS_SEED: Record<string, ControlSeed> = {
     status: 'Implemented',
     statement:
       'The Access Control Policy (MER-POL-001) is approved, published to all system staff, and reviewed annually. Procedures cover account lifecycle, enforcement points, and remote access.',
-    evidenceIds: ['ev-001'],
     lastReviewed: '2026-05-12',
   },
   'AC-2': {
     status: 'Implemented',
     statement:
       'Accounts are provisioned through the enterprise IdP with documented approval workflow. Quarterly access reviews are performed and recorded; disablement on separation is automated within 4 hours.',
-    evidenceIds: ['ev-002', 'ev-003'],
     lastReviewed: '2026-06-03',
   },
   'AC-3': {
     status: 'Implemented',
     statement:
       'Role-based access control is enforced at the application tier and IAM policy layer. Policy-as-code definitions are version-controlled and peer reviewed.',
-    evidenceIds: ['ev-003'],
     lastReviewed: '2026-06-03',
   },
   'AC-6': {
     status: 'Partially Implemented',
     statement:
       'Administrative roles are separated from user roles. Privileged access review cadence is defined but the first review cycle has not completed; break-glass account monitoring is being instrumented.',
-    evidenceIds: ['ev-003'],
   },
   'AC-17': {
     status: 'Implemented',
     statement:
       'Remote access is permitted only through the agency VPN with phishing-resistant MFA. Session logging is centralized.',
-    evidenceIds: ['ev-004'],
     lastReviewed: '2026-04-22',
   },
-  'AT-1': { status: 'Implemented', evidenceIds: ['ev-005'], lastReviewed: '2026-03-15' },
+  'AT-1': { status: 'Implemented', lastReviewed: '2026-03-15' },
   'AT-2': {
     status: 'Implemented',
     statement:
       'All users complete security literacy training before access and annually thereafter. Completion is tracked in the agency LMS.',
-    evidenceIds: ['ev-005'],
     lastReviewed: '2026-03-15',
   },
   'AT-3': { status: 'Partially Implemented' },
-  'AU-1': { status: 'Implemented', evidenceIds: ['ev-006'], lastReviewed: '2026-05-12' },
+  'AU-1': { status: 'Implemented', lastReviewed: '2026-05-12' },
   'AU-2': {
     status: 'Implemented',
     statement:
       'Auditable events are defined in the logging standard and generated at the application, container, and cloud-service layers into the central SIEM.',
-    evidenceIds: ['ev-007'],
     lastReviewed: '2026-06-10',
   },
   'AU-6': {
     status: 'Partially Implemented',
     statement:
       'SIEM correlation rules cover authentication and privilege events. Weekly review is performed; automated triage for the remaining event classes is in progress.',
-    evidenceIds: ['ev-007'],
   },
-  'AU-9': { status: 'Implemented', evidenceIds: ['ev-007'], lastReviewed: '2026-06-10' },
-  'AU-12': { status: 'Implemented', evidenceIds: ['ev-007'], lastReviewed: '2026-06-10' },
-  'CA-1': { status: 'Implemented', evidenceIds: ['ev-008'], lastReviewed: '2026-02-20' },
+  'AU-9': { status: 'Implemented', lastReviewed: '2026-06-10' },
+  'AU-12': { status: 'Implemented', lastReviewed: '2026-06-10' },
+  'CA-1': { status: 'Implemented', lastReviewed: '2026-02-20' },
   'CA-2': {
     status: 'Partially Implemented',
     statement:
       'Independent assessment is scheduled for September 2026. Assessment plan is drafted and under AO review.',
-    evidenceIds: ['ev-008'],
   },
   'CA-5': {
     status: 'Implemented',
@@ -156,48 +146,43 @@ const MMSS_SEED: Record<string, ControlSeed> = {
     lastReviewed: '2026-07-01',
   },
   'CA-7': { status: 'Partially Implemented' },
-  'CM-1': { status: 'Implemented', evidenceIds: ['ev-009'], lastReviewed: '2026-04-05' },
+  'CM-1': { status: 'Implemented', lastReviewed: '2026-04-05' },
   'CM-2': {
     status: 'Implemented',
     statement:
       'Baseline configurations are defined as infrastructure-as-code and rebuilt on every deployment. Drift detection runs daily.',
-    evidenceIds: ['ev-010'],
     lastReviewed: '2026-06-18',
   },
   'CM-6': {
     status: 'Partially Implemented',
     statement:
       'CIS benchmarks applied to compute images; database and container-runtime settings are being brought into the scanned baseline.',
-    evidenceIds: ['ev-010'],
   },
   'CM-7': { status: 'Partially Implemented' },
-  'CM-8': { status: 'Implemented', evidenceIds: ['ev-011'], lastReviewed: '2026-06-18' },
-  'CP-1': { status: 'Implemented', evidenceIds: ['ev-012'], lastReviewed: '2026-01-30' },
+  'CM-8': { status: 'Implemented', lastReviewed: '2026-06-18' },
+  'CP-1': { status: 'Implemented', lastReviewed: '2026-01-30' },
   'CP-2': {
     status: 'Partially Implemented',
     statement:
       'Contingency plan is drafted; tabletop exercise is scheduled ahead of assessment. Recovery priorities and RTO/RPO targets are documented.',
-    evidenceIds: ['ev-012'],
   },
-  'CP-9': { status: 'Implemented', evidenceIds: ['ev-013'], lastReviewed: '2026-05-28' },
+  'CP-9': { status: 'Implemented', lastReviewed: '2026-05-28' },
   'CP-10': { status: 'Planned' },
-  'IA-1': { status: 'Implemented', evidenceIds: ['ev-014'], lastReviewed: '2026-05-12' },
+  'IA-1': { status: 'Implemented', lastReviewed: '2026-05-12' },
   'IA-2': {
     status: 'Implemented',
     statement:
       'All organizational users authenticate through the enterprise IdP with PIV or phishing-resistant MFA. Local accounts are prohibited by policy and blocked by configuration.',
-    evidenceIds: ['ev-014'],
     lastReviewed: '2026-06-03',
   },
   'IA-5': { status: 'Partially Implemented' },
-  'IR-1': { status: 'Implemented', evidenceIds: ['ev-015'], lastReviewed: '2026-02-11' },
-  'IR-4': { status: 'Partially Implemented', evidenceIds: ['ev-015'] },
-  'IR-6': { status: 'Implemented', evidenceIds: ['ev-015'], lastReviewed: '2026-02-11' },
+  'IR-1': { status: 'Implemented', lastReviewed: '2026-02-11' },
+  'IR-4': { status: 'Partially Implemented' },
+  'IR-6': { status: 'Implemented', lastReviewed: '2026-02-11' },
   'IR-8': {
     status: 'Implemented',
     statement:
       'Incident response plan is approved and distributed. Roles, escalation paths, and US-CERT reporting timelines are defined.',
-    evidenceIds: ['ev-015'],
     lastReviewed: '2026-02-11',
   },
   'MA-1': { status: 'Implemented', lastReviewed: '2026-03-02' },
@@ -216,53 +201,48 @@ const MMSS_SEED: Record<string, ControlSeed> = {
   },
   'PE-2': { status: 'Implemented', lastReviewed: '2026-01-15' },
   'PE-3': { status: 'Implemented', lastReviewed: '2026-01-15' },
-  'PL-1': { status: 'Implemented', evidenceIds: ['ev-016'], lastReviewed: '2026-04-19' },
+  'PL-1': { status: 'Implemented', lastReviewed: '2026-04-19' },
   'PL-2': {
     status: 'Partially Implemented',
     statement:
       'SSP sections for 14 of 18 families are complete in the current draft; remaining sections are in review with control owners.',
-    evidenceIds: ['ev-016'],
   },
   'PS-1': { status: 'Implemented', lastReviewed: '2026-03-02' },
-  'PS-3': { status: 'Implemented', evidenceIds: ['ev-017'], lastReviewed: '2026-03-02' },
-  'RA-1': { status: 'Implemented', evidenceIds: ['ev-018'], lastReviewed: '2026-04-05' },
-  'RA-3': { status: 'Partially Implemented', evidenceIds: ['ev-018'] },
+  'PS-3': { status: 'Implemented', lastReviewed: '2026-03-02' },
+  'RA-1': { status: 'Implemented', lastReviewed: '2026-04-05' },
+  'RA-3': { status: 'Partially Implemented' },
   'RA-5': {
     status: 'Implemented',
     statement:
       'Authenticated vulnerability scans run weekly across all components; findings flow into the POA&M process with severity-based remediation timelines.',
-    evidenceIds: ['ev-019'],
     lastReviewed: '2026-07-06',
   },
   'SA-1': { status: 'Implemented', lastReviewed: '2026-02-20' },
   'SA-4': { status: 'Not Assessed' },
   'SA-22': { status: 'Planned' },
-  'SC-1': { status: 'Implemented', evidenceIds: ['ev-020'], lastReviewed: '2026-05-12' },
+  'SC-1': { status: 'Implemented', lastReviewed: '2026-05-12' },
   'SC-7': {
     status: 'Partially Implemented',
     statement:
       'Boundary protection is enforced with VPC segmentation, managed firewalls, and a web application firewall. East-west traffic policy refinement is in progress.',
-    evidenceIds: ['ev-020'],
   },
-  'SC-8': { status: 'Implemented', evidenceIds: ['ev-020'], lastReviewed: '2026-05-12' },
-  'SC-12': { status: 'Implemented', evidenceIds: ['ev-021'], lastReviewed: '2026-05-12' },
+  'SC-8': { status: 'Implemented', lastReviewed: '2026-05-12' },
+  'SC-12': { status: 'Implemented', lastReviewed: '2026-05-12' },
   'SC-13': {
     status: 'Implemented',
     statement:
       'FIPS-validated cryptographic modules are used for data in transit (TLS 1.2+) and at rest (AES-256 via the cloud KMS).',
-    evidenceIds: ['ev-021'],
     lastReviewed: '2026-05-12',
   },
-  'SC-28': { status: 'Implemented', evidenceIds: ['ev-021'], lastReviewed: '2026-05-12' },
+  'SC-28': { status: 'Implemented', lastReviewed: '2026-05-12' },
   'SI-1': { status: 'Implemented', lastReviewed: '2026-04-05' },
   'SI-2': {
     status: 'Partially Implemented',
     statement:
       'Patch pipeline covers OS and container base images within remediation SLAs. Application dependency patching is being automated.',
-    evidenceIds: ['ev-019'],
   },
   'SI-3': { status: 'Implemented', lastReviewed: '2026-06-10' },
-  'SI-4': { status: 'Partially Implemented', evidenceIds: ['ev-007'] },
+  'SI-4': { status: 'Partially Implemented' },
   'SR-1': { status: 'Planned' },
   'SR-2': { status: 'Planned' },
   'SR-3': { status: 'Not Assessed' },
@@ -338,6 +318,14 @@ const GENERIC_STATEMENTS: Record<ControlStatus, string> = {
     'Control is not applicable to this system. Justification is documented in the System Security Plan.',
 }
 
+// Evidence-to-control links live only on EVIDENCE.controlIds; control records
+// derive theirs from it so the two can never disagree.
+function evidenceIdsFor(systemId: string, controlId: string): string[] {
+  return EVIDENCE.filter(
+    (e) => e.systemId === systemId && e.controlIds.includes(controlId),
+  ).map((e) => e.id)
+}
+
 function buildControls(): Control[] {
   const controls: Control[] = []
   for (const c of CATALOG) {
@@ -348,7 +336,7 @@ function buildControls(): Control[] {
       status: seed.status,
       owner: seed.owner ?? MMSS_OWNERS[c.family] ?? 'J. Alvarez (ISSO)',
       statement: seed.statement ?? GENERIC_STATEMENTS[seed.status],
-      evidenceIds: seed.evidenceIds ?? [],
+      evidenceIds: evidenceIdsFor('mmss', c.id),
       lastReviewed: seed.lastReviewed,
     })
     const sdxStatus = SDX_STATUS[c.id] ?? 'Implemented'
@@ -358,7 +346,7 @@ function buildControls(): Control[] {
       status: sdxStatus,
       owner: 'L. Marsh (ISSO)',
       statement: GENERIC_STATEMENTS[sdxStatus],
-      evidenceIds: [],
+      evidenceIds: evidenceIdsFor('sdx', c.id),
       lastReviewed: '2026-06-30',
     })
     const afopStatus = AFOP_STATUS[c.id] ?? 'Not Assessed'
@@ -368,7 +356,7 @@ function buildControls(): Control[] {
       status: afopStatus,
       owner: 'A. Whitfield (ISSO)',
       statement: GENERIC_STATEMENTS[afopStatus],
-      evidenceIds: [],
+      evidenceIds: evidenceIdsFor('afop', c.id),
     })
   }
   return controls
@@ -398,7 +386,7 @@ export const EVIDENCE: Evidence[] = [
   { id: 'ev-021', name: 'KMS Key Policy + FIPS Module Attestation', type: 'Configuration', systemId: 'mmss', status: 'Verified', owner: 'M. Chen', collected: '2026-05-12', controlIds: ['SC-12', 'SC-13', 'SC-28'] },
   { id: 'ev-022', name: 'Privileged Access Review Procedure (Draft)', type: 'Procedure', systemId: 'mmss', status: 'Requested', owner: 'J. Alvarez', controlIds: ['AC-6'] },
   { id: 'ev-023', name: 'Tabletop Exercise After-Action Report', type: 'Test record', systemId: 'mmss', status: 'Requested', owner: 'R. Douglas', controlIds: ['CP-2', 'IR-4'] },
-  { id: 'ev-024', name: '2025 Penetration Test Report', type: 'Report', systemId: 'sdx', status: 'Expired', owner: 'L. Marsh', collected: '2025-08-15', expires: '2026-08-15', controlIds: ['CA-2', 'RA-5'] },
+  { id: 'ev-024', name: '2025 Penetration Test Report', type: 'Report', systemId: 'sdx', status: 'Expired', owner: 'L. Marsh', collected: '2025-08-15', expires: '2026-06-15', controlIds: ['CA-2', 'RA-5'] },
   { id: 'ev-025', name: 'SDX Continuous Monitoring Report — June 2026', type: 'Report', systemId: 'sdx', status: 'Verified', owner: 'L. Marsh', collected: '2026-06-30', expires: '2026-07-31', controlIds: ['CA-7'] },
   { id: 'ev-026', name: 'AFOP Categorization Worksheet (FIPS 199)', type: 'Worksheet', systemId: 'afop', status: 'Verified', owner: 'A. Whitfield', collected: '2026-06-12', controlIds: ['RA-1'] },
 ]
@@ -547,7 +535,7 @@ export const POAMS: Poam[] = [
     ],
   },
   {
-    id: 'POAM-2025-114',
+    id: 'POAM-2026-115',
     systemId: 'sdx',
     weakness: 'Annual penetration test expired; retest not yet scheduled',
     controlId: 'CA-2',

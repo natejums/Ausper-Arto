@@ -4,6 +4,7 @@ import { FAMILIES, FAMILY_NAMES } from '../data/catalog'
 import { CONTROL_STATUS_COLORS } from '../lib/colors'
 import { formatDate } from '../lib/format'
 import { Badge } from '../components/Badge'
+import { Drawer } from '../components/Drawer'
 import type { Control, ControlStatus } from '../types'
 
 const ALL_STATUSES: ControlStatus[] = [
@@ -143,12 +144,7 @@ function ControlDrawer({
   )
 
   return (
-    <>
-      <div className="drawer-scrim" onClick={onClose} />
-      <aside className="drawer" role="dialog" aria-label={`Control ${control.id}`}>
-        <button type="button" className="drawer-close" onClick={onClose} aria-label="Close">
-          ×
-        </button>
+    <Drawer label={`Control ${control.id}`} onClose={onClose}>
         <div className="kicker">
           {control.family} — {FAMILY_NAMES[control.family]}
         </div>
@@ -219,7 +215,6 @@ function ControlDrawer({
             ))
           )}
         </div>
-      </aside>
-    </>
+    </Drawer>
   )
 }
