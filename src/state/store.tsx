@@ -10,7 +10,7 @@ import {
 import type { AppData, ControlStatus, EvidenceStatus, PoamStatus } from '../types'
 import { buildSeedData } from '../data/seed'
 
-const STORAGE_KEY = 'arto-demo-data-v1'
+const STORAGE_KEY = 'arto-demo-data-v2'
 
 interface StoreValue {
   data: AppData
@@ -29,7 +29,13 @@ function loadInitial(): AppData {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) {
       const parsed = JSON.parse(raw) as AppData
-      if (parsed.systems && parsed.controls && parsed.evidence && parsed.poams) {
+      if (
+        parsed.systems &&
+        parsed.controls &&
+        parsed.evidence &&
+        parsed.poams &&
+        parsed.burndown
+      ) {
         return parsed
       }
     }

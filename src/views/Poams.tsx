@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useStore } from '../state/store'
 import { POAM_STATUS_COLORS, SEVERITY_COLORS } from '../lib/colors'
-import { isOpenPoam } from '../lib/metrics'
-import { formatDate, parseLocalDate } from '../lib/format'
+import { isPoamOverdue } from '../lib/metrics'
+import { formatDate } from '../lib/format'
 import { Badge } from '../components/Badge'
+import { Drawer } from '../components/Drawer'
 import type { Poam, PoamStatus } from '../types'
 
 const ALL_STATUSES: PoamStatus[] = ['Open', 'In Progress', 'Completed', 'Risk Accepted']
@@ -57,7 +58,7 @@ export function Poams() {
             </thead>
             <tbody>
               {poams.map((p) => {
-                const overdue = isOpenPoam(p) && parseLocalDate(p.scheduledCompletion) < today
+                const overdue = isPoamOverdue(p, today)
                 return (
                   <tr key={p.id}>
                     <td>
@@ -126,12 +127,7 @@ function PoamDrawer({
   onStatusChange: (s: PoamStatus) => void
 }) {
   return (
-    <>
-      <div className="drawer-scrim" onClick={onClose} />
-      <aside className="drawer" role="dialog" aria-label={`POA&M ${poam.id}`}>
-        <button type="button" className="drawer-close" onClick={onClose} aria-label="Close">
-          ×
-        </button>
+    <Drawer label={`POA&M ${poam.id}`} onClose={onClose}>
         <div className="kicker">Plan of Action &amp; Milestones</div>
         <h2>{poam.id}</h2>
         <p style={{ color: 'var(--ink-2)', marginTop: 6 }}>{poam.weakness}</p>
@@ -181,7 +177,6 @@ function PoamDrawer({
             </div>
           ))}
         </div>
-      </aside>
-    </>
+    </Drawer>
   )
 }

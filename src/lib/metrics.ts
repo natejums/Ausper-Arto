@@ -1,5 +1,6 @@
 import type { Control, ControlStatus, Evidence, Poam, PoamSeverity } from '../types'
 import { FAMILIES } from '../data/catalog'
+import { parseLocalDate } from './format'
 
 export const STATUS_WEIGHTS: Record<ControlStatus, number> = {
   Implemented: 1,
@@ -91,8 +92,14 @@ export function openBySeverity(poams: Poam[]): Record<PoamSeverity, number> {
   return counts
 }
 
+/** Overdue = still open after its scheduled-completion day has fully passed (local time). */
+export function isPoamOverdue(p: Poam, today: Date): boolean {
+  const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+  return isOpenPoam(p) && parseLocalDate(p.scheduledCompletion) < startOfToday
+}
+
 export function overduePoams(poams: Poam[], today: Date): Poam[] {
-  return poams.filter((p) => isOpenPoam(p) && new Date(p.scheduledCompletion) < today)
+  return poams.filter((p) => isPoamOverdue(p, today))
 }
 
 export interface EvidenceRollup {

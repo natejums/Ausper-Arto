@@ -41,6 +41,7 @@ export function Burndown({ points }: { points: BurndownPoint[] }) {
   const last = points[points.length - 1]
 
   function handleMove(e: React.MouseEvent<SVGSVGElement>) {
+    if (points.length === 0) return
     const rect = e.currentTarget.getBoundingClientRect()
     const px = (e.clientX - rect.left) * (width / Math.max(rect.width, 1))
     let nearest = 0
