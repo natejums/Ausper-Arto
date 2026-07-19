@@ -78,7 +78,7 @@ export function Dashboard() {
   return (
     <>
       <div className="grid grid-tiles" style={{ marginBottom: 16 }}>
-        <div className="card" style={{ gridColumn: 'span 2', minWidth: 260 }}>
+        <div className="card hero-card">
           <div className="stat-label">Authorization readiness</div>
           <div className="hero-figure" style={{ marginTop: 8 }}>
             {score}
@@ -116,7 +116,7 @@ export function Dashboard() {
         />
       </div>
 
-      <div className="grid" style={{ gridTemplateColumns: 'minmax(0, 3fr) minmax(0, 2fr)', alignItems: 'start' }}>
+      <div className="grid dash-charts">
         <FamilyStack rollups={rollups} />
         <div className="grid" style={{ gap: 16 }}>
           <Burndown points={burndown} />
